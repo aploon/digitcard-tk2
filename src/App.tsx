@@ -4,15 +4,15 @@
  */
 
 import { useState, useEffect, ReactNode } from 'react';
-import { 
-  Phone, 
-  Mail, 
-  Globe, 
-  Download, 
-  UserPlus, 
-  Linkedin, 
-  Twitter, 
-  Github, 
+import {
+  Phone,
+  Mail,
+  Globe,
+  Download,
+  UserPlus,
+  Linkedin,
+  Twitter,
+  Github,
   ChevronRight,
   Moon,
   Sun,
@@ -38,7 +38,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 transition-colors duration-300 flex items-center justify-center lg:h-screen lg:overflow-hidden p-4 sm:p-6">
       {/* Theme Toggle */}
-      <button 
+      <button
         onClick={toggleTheme}
         className="fixed top-4 right-4 p-2 rounded-full bg-white dark:bg-slate-800 shadow-lg z-50 hover:scale-110 transition-transform"
         aria-label="Toggle theme"
@@ -46,29 +46,37 @@ export default function App() {
         {isDarkMode ? <Sun className="w-5 h-5 text-yellow-500" /> : <Moon className="w-5 h-5 text-slate-700" />}
       </button>
 
-      <div className="w-full max-w-7xl mx-auto h-full lg:flex lg:items-center lg:gap-8">
-        
+      <div className="w-full max-w-7xl mx-auto h-full lg:flex-col lg:items-center lg:gap-8">
+
+        <div className="flex justify-center mb-6">
+          <img
+            src="/assets/logo1.png"
+            alt="Takkatech Logo"
+            className="h-20 w-auto object-contain"
+          />
+        </div>
+
         {/* Main Card Container */}
         <div className="flex flex-col md:flex-row w-full bg-white dark:bg-[#1e293b] rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 lg:h-[65vh] lg:max-h-[750px]">
-          
+
           {/* Left Column / Top Section */}
           <div className="w-full md:w-1/2 lg:w-2/3 flex flex-col overflow-y-auto lg:overflow-hidden">
             {/* Header Image */}
             <div className="relative h-48 sm:h-64 lg:h-[250px] shrink-0">
-              <img 
-                src="https://picsum.photos/seed/tech-hex/1200/600" 
-                alt="Header Background" 
+              <img
+                src="https://picsum.photos/seed/tech-hex/1200/600"
+                alt="Header Background"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
-              
+
               {/* Avatar */}
               <div className="absolute -bottom-12 left-6 sm:left-10">
                 <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white dark:border-[#1e293b] overflow-hidden shadow-xl bg-white">
-                  <img 
-                    src="https://picsum.photos/seed/takkatech/400/400" 
-                    alt="Profile Avatar" 
+                  <img
+                    src="https://picsum.photos/seed/takkatech/400/400"
+                    alt="Profile Avatar"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />
@@ -81,7 +89,7 @@ export default function App() {
               <div className="mb-3">
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Tkbj Takkatech</h1>
                 <p className="text-slate-500 dark:text-slate-400 font-medium mt-1">Takkatech, au cœur de la révolution</p>
-                
+
                 <div className="mt-4 space-y-1 text-sm text-slate-600 dark:text-slate-400 border-l-2 border-blue-500 pl-4">
                   <p>Engineer | Takka Technologies</p>
                   <p>38 rue 114, Avakpa Kpodji, Porto-N.</p>
@@ -90,7 +98,7 @@ export default function App() {
               </div>
 
               {/* Description (Desktop only as per image 2) */}
-              <div className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed my-3">
+              <div className="text-slate-500 dark:text-slate-400 text-base leading-relaxed my-3">
                 <p>Ingénieur passionné dédié à l'innovation et à la technologie. Créateur de contenu et influenceur dans le domaine de la tech, basé à Porto-Novo.</p>
               </div>
 
@@ -129,22 +137,22 @@ export default function App() {
 
             <div className="space-y-4">
               {/* Contact Links */}
-              <ContactLink 
+              <ContactLink
                 icon={<Phone className="w-6 h-6 text-green-500" />}
                 title="Call"
                 value="+229 0196786582"
               />
-              <ContactLink 
+              <ContactLink
                 icon={<Mail className="w-6 h-6 text-blue-500" />}
                 title="Email"
                 value="bruno.biaou@takkatech.com"
               />
-              <ContactLink 
+              <ContactLink
                 icon={<Globe className="w-6 h-6 text-sky-500" />}
                 title="Website"
                 value="takkatech.com"
               />
-              
+
               {/* Download vCard (Desktop only as per image 2) */}
               {/* <div className="hidden lg:block">
                 <ContactLink 
@@ -179,7 +187,7 @@ export default function App() {
 
 function ContactLink({ icon, title, value }: { icon: ReactNode, title: string, value: string }) {
   return (
-    <motion.div 
+    <motion.div
       whileHover={{ scale: 1.02 }}
       className="flex items-center gap-4 p-4 bg-white dark:bg-[#1e293b] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer group"
     >
@@ -197,7 +205,7 @@ function ContactLink({ icon, title, value }: { icon: ReactNode, title: string, v
 
 function SocialIcon({ icon }: { icon: ReactNode }) {
   return (
-    <motion.button 
+    <motion.button
       whileHover={{ y: -4 }}
       className="p-3 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-all shadow-sm"
     >
