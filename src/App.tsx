@@ -16,7 +16,9 @@ import {
   ChevronRight,
   Moon,
   Sun,
-  QrCode
+  QrCode,
+  Instagram,
+  Facebook
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -44,22 +46,22 @@ export default function App() {
         {isDarkMode ? <Sun className="w-5 h-5 text-yellow-500" /> : <Moon className="w-5 h-5 text-slate-700" />}
       </button>
 
-      <div className="w-full max-w-5xl mx-auto h-full lg:flex lg:items-center lg:gap-8">
+      <div className="w-full max-w-7xl mx-auto h-full lg:flex lg:items-center lg:gap-8">
         
         {/* Main Card Container */}
-        <div className="flex flex-col lg:flex-row w-full bg-white dark:bg-[#1e293b] rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 lg:h-[85vh]">
+        <div className="flex flex-col md:flex-row w-full bg-white dark:bg-[#1e293b] rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 lg:h-[65vh] lg:max-h-[750px]">
           
           {/* Left Column / Top Section */}
-          <div className="flex-1 flex flex-col overflow-y-auto lg:overflow-hidden">
+          <div className="w-full md:w-1/2 lg:w-2/3 flex flex-col overflow-y-auto lg:overflow-hidden">
             {/* Header Image */}
-            <div className="relative h-48 sm:h-64 lg:h-1/2 shrink-0">
+            <div className="relative h-48 sm:h-64 lg:h-[250px] shrink-0">
               <img 
                 src="https://picsum.photos/seed/tech-hex/1200/600" 
                 alt="Header Background" 
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
               
               {/* Avatar */}
               <div className="absolute -bottom-12 left-6 sm:left-10">
@@ -75,8 +77,8 @@ export default function App() {
             </div>
 
             {/* Profile Info */}
-            <div className="pt-16 px-6 sm:px-10 pb-8 flex flex-col h-full">
-              <div className="mb-6">
+            <div className="pt-16 px-6 sm:px-10 md:pb-8 flex flex-col h-full overflow-y-auto">
+              <div className="mb-3">
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Tkbj Takkatech</h1>
                 <p className="text-slate-500 dark:text-slate-400 font-medium mt-1">Takkatech, au cœur de la révolution</p>
                 
@@ -85,6 +87,11 @@ export default function App() {
                   <p>38 rue 114, Avakpa Kpodji, Porto-N.</p>
                   <p>Tech</p>
                 </div>
+              </div>
+
+              {/* Description (Desktop only as per image 2) */}
+              <div className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed my-3">
+                <p>Ingénieur passionné dédié à l'innovation et à la technologie. Créateur de contenu et influenceur dans le domaine de la tech, basé à Porto-Novo.</p>
               </div>
 
               {/* Tags */}
@@ -97,7 +104,7 @@ export default function App() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex gap-3 mb-8">
+              <div className="flex gap-3">
                 <button className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold transition-all shadow-lg shadow-blue-500/20">
                   <UserPlus className="w-5 h-5" />
                   Exchange Contact
@@ -106,16 +113,20 @@ export default function App() {
                   <Download className="w-6 h-6" />
                 </button>
               </div>
-
-              {/* Description (Desktop only as per image 2) */}
-              <p className="hidden lg:block text-slate-500 dark:text-slate-400 text-sm leading-relaxed mt-auto">
-                Ingénieur passionné dédié à l'innovation et à la technologie. Créateur de contenu et influenceur dans le domaine de la tech, basé à Porto-Novo.
-              </p>
             </div>
           </div>
 
           {/* Right Column / Bottom Section */}
-          <div className="flex-1 bg-slate-50/50 dark:bg-slate-900/20 p-6 sm:px-10 flex flex-col lg:overflow-y-auto">
+          <div className="w-full md:w-1/2 lg:w-1/3 bg-slate-50/50 dark:bg-slate-900/20 p-6 sm:px-10 flex flex-col justify-center lg:overflow-y-auto">
+
+            {/* <div className="flex justify-center mb-6">
+              <img 
+                src="/assets/logo.png" 
+                alt="Takkatech Logo" 
+                className="h-20 w-auto object-contain"
+              />
+            </div> */}
+
             <div className="space-y-4">
               {/* Contact Links */}
               <ContactLink 
@@ -135,24 +146,25 @@ export default function App() {
               />
               
               {/* Download vCard (Desktop only as per image 2) */}
-              <div className="hidden lg:block">
+              {/* <div className="hidden lg:block">
                 <ContactLink 
                   icon={<Download className="w-6 h-6 text-slate-500" />}
                   title="Download vCard"
                   value="Save to contacts"
                 />
-              </div>
+              </div> */}
             </div>
 
             {/* Social Icons */}
-            <div className="mt-8 flex items-center justify-center lg:justify-start gap-4">
+            <div className="mt-8 flex items-center justify-center gap-4">
               <SocialIcon icon={<Linkedin className="w-5 h-5" />} />
               <SocialIcon icon={<Twitter className="w-5 h-5" />} />
               <SocialIcon icon={<Github className="w-5 h-5" />} />
+              <SocialIcon icon={<Instagram className="w-5 h-5" />} />
             </div>
 
             {/* QR Code Section (Mobile Only as per requirement 1) */}
-            <div className="mt-auto pt-8 flex flex-col items-center lg:hidden">
+            <div className="mt-auto md:mt-3 pt-8 flex flex-col items-center">
               <div className="p-3 bg-white rounded-2xl shadow-md">
                 <QrCode className="w-24 h-24 text-slate-900" />
               </div>
