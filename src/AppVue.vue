@@ -1,5 +1,20 @@
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue';
+import {
+  Phone,
+  Mail,
+  Globe,
+  Download,
+  UserPlus,
+  Linkedin,
+  Twitter,
+  Github,
+  ChevronRight,
+  Moon,
+  Sun,
+  QrCode,
+  Instagram,
+} from 'lucide-vue-next';
 
 const isDarkMode = ref(true);
 
@@ -34,12 +49,8 @@ watch(isDarkMode, () => {
       class="fixed top-4 right-4 p-2 rounded-full bg-white dark:bg-slate-800 shadow-lg z-50 hover:scale-110 transition-transform"
       aria-label="Toggle theme"
     >
-      <span v-if="isDarkMode" class="inline-flex items-center justify-center">
-        🌞
-      </span>
-      <span v-else class="inline-flex items-center justify-center">
-        🌙
-      </span>
+      <Sun v-if="isDarkMode" class="w-5 h-5 text-yellow-500" />
+      <Moon v-else class="w-5 h-5 text-slate-700" />
     </button>
 
     <div class="w-full max-w-7xl mx-auto h-full lg:flex-col lg:items-center lg:gap-8">
@@ -123,13 +134,13 @@ watch(isDarkMode, () => {
               <button
                 class="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold transition-all shadow-lg shadow-blue-500/20"
               >
-                <span>➕</span>
+                <UserPlus class="w-5 h-5" />
                 <span>Exchange Contact</span>
               </button>
               <button
                 class="p-3 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl hover:scale-105 transition-transform"
               >
-                ⬇
+                <Download class="w-6 h-6" />
               </button>
             </div>
           </div>
@@ -147,7 +158,7 @@ watch(isDarkMode, () => {
               <div
                 class="p-2 bg-slate-100 dark:bg-slate-800 rounded-xl group-hover:bg-slate-200 dark:group-hover:bg-slate-700 transition-colors"
               >
-                📞
+                <Phone class="w-6 h-6 text-green-500" />
               </div>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Call</p>
@@ -155,9 +166,9 @@ watch(isDarkMode, () => {
                   +229 0196786582
                 </p>
               </div>
-              <span class="text-slate-300 dark:text-slate-600 group-hover:text-blue-500">
-                ›
-              </span>
+              <ChevronRight
+                class="w-5 h-5 text-slate-300 dark:text-slate-600 group-hover:text-blue-500 transition-colors"
+              />
             </div>
 
             <div
@@ -166,7 +177,7 @@ watch(isDarkMode, () => {
               <div
                 class="p-2 bg-slate-100 dark:bg-slate-800 rounded-xl group-hover:bg-slate-200 dark:group-hover:bg-slate-700 transition-colors"
               >
-                ✉️
+                <Mail class="w-6 h-6 text-blue-500" />
               </div>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Email</p>
@@ -174,9 +185,9 @@ watch(isDarkMode, () => {
                   bruno.biaou@takkatech.com
                 </p>
               </div>
-              <span class="text-slate-300 dark:text-slate-600 group-hover:text-blue-500">
-                ›
-              </span>
+              <ChevronRight
+                class="w-5 h-5 text-slate-300 dark:text-slate-600 group-hover:text-blue-500 transition-colors"
+              />
             </div>
 
             <div
@@ -185,15 +196,15 @@ watch(isDarkMode, () => {
               <div
                 class="p-2 bg-slate-100 dark:bg-slate-800 rounded-xl group-hover:bg-slate-200 dark:group-hover:bg-slate-700 transition-colors"
               >
-                🌐
+                <Globe class="w-6 h-6 text-sky-500" />
               </div>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Website</p>
                 <p class="text-xs text-slate-500 dark:text-slate-400 truncate">takkatech.com</p>
               </div>
-              <span class="text-slate-300 dark:text-slate-600 group-hover:text-blue-500">
-                ›
-              </span>
+              <ChevronRight
+                class="w-5 h-5 text-slate-300 dark:text-slate-600 group-hover:text-blue-500 transition-colors"
+              />
             </div>
           </div>
 
@@ -202,29 +213,29 @@ watch(isDarkMode, () => {
             <button
               class="p-3 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-all shadow-sm"
             >
-              in
+              <Linkedin class="w-5 h-5" />
             </button>
             <button
               class="p-3 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-all shadow-sm"
             >
-              X
+              <Twitter class="w-5 h-5" />
             </button>
             <button
               class="p-3 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-all shadow-sm"
             >
-              GH
+              <Github class="w-5 h-5" />
             </button>
             <button
               class="p-3 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-all shadow-sm"
             >
-              IG
+              <Instagram class="w-5 h-5" />
             </button>
           </div>
 
           <!-- QR Code Section -->
           <div class="mt-auto md:mt-3 pt-8 flex flex-col items-center">
             <div class="p-3 bg-white rounded-2xl shadow-md">
-              <div class="w-24 h-24 bg-slate-900" />
+              <QrCode class="w-24 h-24 text-slate-900" />
             </div>
             <p class="mt-2 text-[10px] uppercase tracking-widest text-slate-400 font-bold">
               Scan to connect
